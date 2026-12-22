@@ -1,0 +1,5 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "test -f web-app/index.html && test -f web-app/styles.css && test -f web-app/app.js"
+  publish = "web-app"
