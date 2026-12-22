@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>PlateWise - budget-first food agent for students</title>
+<meta name="claude:search" content="PlateWise is a full prototype of a budget-first food agent for college students. It has an ordering agent with fees included, a weekly budget dashboard, hostel pool rooms with bill split, a Dineout group idea, a pilot business calculator with break-even, and a Swiggy MCP readiness panel. Orange and white, mobile friendly. Swiggy calls are simulated.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><b>PlateWise</b> <small>by Code Busters - concept prototype for Swiggy Food for Thought 2.0, not an official Swiggy product</small></header>
+<nav role="tablist" aria-label="Sections" id="nav"></nav>
+<main>
+<section id="t-plan"><div class="g"><div class="card"><h2>Ask the agent</h2>
+<input class="q" id="q" value="Rs 150, veg, spicy, Hostel B gate" aria-label="Your request">
+<div class="row" style="border:0;padding:0"><button class="p" id="go">Find meals</button><label><input type="checkbox" id="pl"> Pool delivery (3 friends)</label><label><input type="checkbox" id="cp" checked> Apply sample coupon</label></div>
+<p class="mu">Try "Rs 120 non veg", "Rs 90 chai snack", or "Rs 40" for the no-match state.</p>
+<div id="out" aria-live="polite"><p class="mu">Prices shown always include delivery, packaging and tax.</p></div></div>
+<div class="card"><h2>This week <span class="tag">SAMPLE DATA</span></h2><div class="bar" aria-hidden="true"><i id="pb"></i></div><p id="wl"></p><div id="hs"></div>
+<h3>Group outing</h3><button id="dn">Suggest Dineout plan</button><div id="dno" aria-live="polite"></div></div></div></section>
+
+<section id="t-week" hidden><div class="card"><h2>Weekly budget dashboard <span class="tag">SAMPLE DATA</span></h2>
+<div class="row"><label>Weekly cap Rs <input id="cap" type="number" min="200" max="5000" value="1200" style="width:100px"></label><button id="sc">Set cap</button><span id="cm" class="warn"></span></div>
+<div class="kpi"><div>Spent<b id="k1"></b></div><div>Left<b id="k2"></b></div><div>Daily safe spend<b id="k3"></b></div><div>Pool savings<b id="k4"></b></div></div>
+<svg id="ch" viewBox="0 0 420 170" width="100%" role="img" aria-label="Daily spend chart"></svg></div></section>
+
+<section id="t-pool" hidden><div class="card"><h2>Hostel pool room: Hostel B Gate <span class="tag">SIMULATED FRIENDS</span></h2>
+<p class="mu">Add your pick from the agent tab, then lock. Delivery (Rs 48) is split across everyone who ordered.</p><div id="pm"></div>
+<div class="row"><b>Total</b><b id="pt"></b></div><button class="p" id="lk" disabled>Lock pool (simulated)</button> <button id="rp">Reset room</button><p id="pr" role="status"></p></div></section>
+
+<section id="t-biz" hidden><div class="card"><h2>Pilot business calculator <span class="tag">ASSUMPTIONS, NOT RESULTS</span></h2>
+<p class="mu">Defaults match slide 4. Move the sliders to stress-test the case.</p><div id="sl"></div><div class="kpi" id="bk"></div><p id="bv"></p></div></section>
+
+<section id="t-mcp" hidden><div class="card"><h2>Swiggy MCP readiness</h2>
+<p class="mu">Honest status: nothing here calls a live Swiggy server. Real access needs approved Builders Club credentials and a secure server route, never browser code.</p>
+<table><tr><th>Tool (from Swiggy docs)</th><th>Used for</th><th>Here</th></tr>
+<tr><td>search_restaurants</td><td>Find places near gate</td><td>Simulated</td></tr><tr><td>get_restaurant_menu</td><td>Menu and prices</td><td>Simulated</td></tr>
+<tr><td>get_food_cart</td><td>Cart and totals</td><td>Simulated</td></tr><tr><td>apply_food_coupon</td><td>Discounts</td><td>Simulated</td></tr>
+<tr><td>place_food_order</td><td>Checkout</td><td>Never sent</td></tr></table>
+<pre id="log"></pre></div></section>
+</main>
+<script src="app.js"></script></body></html>
